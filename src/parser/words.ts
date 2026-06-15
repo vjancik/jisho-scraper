@@ -17,9 +17,27 @@ export function parseWordsPage(
 	const results: WordInsert[] = [];
 
 	for (const entry of entries) {
-		// Derive slug early so warnings are useful
-		const slugRaw =
-			entry.querySelector(".concept_light-representation .text")?.text ?? "";
+		// Derive slug early so warnings are useful.
+		// Some entries (e.g. ateji like Ｙシャツ) have two identical child spans in
+		// .text — jisho's annotation artefact. Detect and deduplicate by using the
+		// first child span when all element children have the same text.
+		const textEl = entry.querySelector(".concept_light-representation .text");
+		let slugRaw = textEl?.text ?? "";
+		if (textEl) {
+			const elChildren = textEl.childNodes.filter(
+				(c) => (c as { nodeType?: number }).nodeType === 1,
+			);
+			if (
+				elChildren.length > 1 &&
+				elChildren.every(
+					(c) =>
+						(c as { text?: string }).text?.trim() ===
+						(elChildren[0] as { text?: string }).text?.trim(),
+				)
+			) {
+				slugRaw = (elChildren[0] as { text?: string }).text ?? slugRaw;
+			}
+		}
 		const slug = slugRaw.trim();
 		if (!slug) continue;
 

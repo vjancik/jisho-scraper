@@ -67,8 +67,12 @@ Output format:
 
 ```
 JLPT level N5:
-Kanji: 一, 七, 万, ...
-Words: あの, いいえ, 学校, 時計 (とけい), 煙草 (タバコ), ...
+
+Kanji: 
+一, 七, 万, ...
+
+Words: 
+あの, いいえ, 学校, 時計 (とけい), 煙草 (タバコ), ...
 ```
 
 Word entries that contain kanji above the target level are shown as `original (normalized)`, where the normalized form substitutes those kanji with their in-word kana reading. Kanji at or below the target level are always kept as-is. Words where all kanji are within level appear without brackets.

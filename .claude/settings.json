@@ -1,0 +1,11 @@
+{
+	"permissions": {
+		"allow": [
+			"Bash(bun add *)",
+			"Bash(bun run *)",
+			"mcp__context7__resolve-library-id",
+			"mcp__context7__query-docs",
+			"Bash(bun scripts/furigana-check.ts)"
+		]
+	}
+}
